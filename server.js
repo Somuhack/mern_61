@@ -1,3 +1,4 @@
+require("dotenv").config()
 const express = require("express")
 const baseRouter =require("./src/router/baseRouter")
 const PaymenVerfication = require("./src/middleware/pymentMiddleware")
@@ -13,8 +14,9 @@ app.use(UserRouter)
 app.get("/profile/:name/:age",PaymenVerfication,(req,res)=>{
     res.send("Hello "+req.params.name+" age is "+req.params.age)
 })
+const PORT = process.env.PORT
 Dbconn().then(()=>{
-    app.listen(4000,()=>{ 
-    console.log("server is running on http://localhost:4000/")
+    app.listen(PORT,()=>{ 
+    console.log(`server is running on http://localhost:${PORT}/`)
 })
 })
